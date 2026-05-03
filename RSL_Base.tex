@@ -1,0 +1,1744 @@
+%=============================================================
+%  ARTÍCULO DE REVISIÓN SISTEMÁTICA DE LITERATURA (RSL)
+%  Evolución de Arquitecturas Secuenciales: Una Revisión Sistemática
+%  sobre el Compromiso entre Rendimiento Predictivo y Costo Computacional
+%  en la Detección de Tráfico Anómalo en Redes (2020–2026)
+%
+%  Protocolo basado en: Kitchenham & Charters (2007)
+%  Universidad Peruana Unión — Escuela Profesional de Ingeniería de Sistemas
+%  Asignatura: Investigación III
+%=============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+%-------------------------------------------------------------
+% PAQUETES DE CODIFICACIÓN E IDIOMA
+%-------------------------------------------------------------
+\PassOptionsToPackage{table, xcdraw}{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-nodecimaldot]{babel}
+\usepackage{csquotes}
+
+%-------------------------------------------------------------
+% TIPOGRAFÍA Y MÁRGENES
+%-------------------------------------------------------------
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[top=3cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+
+%-------------------------------------------------------------
+% MATEMÁTICAS
+%-------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+%-------------------------------------------------------------
+% GRÁFICOS Y FIGURAS
+%-------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning,
+                fit, backgrounds, calc}
+
+%-------------------------------------------------------------
+% TABLAS
+%-------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\renewcommand{\arraystretch}{1.35}
+
+%-------------------------------------------------------------
+% LISTAS
+%-------------------------------------------------------------
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em, itemsep=2pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2pt}
+
+%-------------------------------------------------------------
+% COLORES
+%-------------------------------------------------------------
+\usepackage{xcolor}
+\definecolor{azulPrincipal}{RGB}{0, 70, 127}
+\definecolor{azulMedio}{RGB}{0, 102, 179}
+\definecolor{azulClaro}{RGB}{204, 229, 255}
+\definecolor{grisClaro}{RGB}{245, 245, 245}
+\definecolor{verdeOsc}{RGB}{0, 100, 60}
+\definecolor{naranjaAlerta}{RGB}{255, 140, 0}
+\definecolor{rojoAlerta}{RGB}{180, 0, 0}
+
+%-------------------------------------------------------------
+% CAJAS ESPECIALES (tcolorbox)
+%-------------------------------------------------------------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, theorems}
+
+\newtcolorbox{preguntabox}[1][]{
+  enhanced,
+  colback=azulClaro!50,
+  colframe=azulPrincipal,
+  fonttitle=\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=azulPrincipal,
+  title={Preguntas de Investigaci\'{o}n},
+  #1
+}
+
+\newtcolorbox{criteriobox}[2][]{
+  enhanced, breakable,
+  colback=grisClaro,
+  colframe=azulMedio,
+  fonttitle=\bfseries,
+  title={#2},
+  #1
+}
+
+\newtcolorbox{notamet}{
+  enhanced, breakable,
+  colback=naranjaAlerta!15,
+  colframe=naranjaAlerta,
+  leftrule=4pt,
+  left=8pt,
+  fontupper=\small\itshape,
+}
+
+\newtcolorbox{hallazgo}[1][]{
+  enhanced,
+  colback=verdeOsc!8,
+  colframe=verdeOsc,
+  fonttitle=\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=verdeOsc,
+  title={Hallazgo},
+  #1
+}
+
+%-------------------------------------------------------------
+% ENCABEZADOS Y PIE DE PÁGINA
+%-------------------------------------------------------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{azulPrincipal}{\textit{Ensamble, Transformers y SSM en NIDS}}}
+\fancyhead[R]{\small\textcolor{azulPrincipal}{\textit{Revisi\'{o}n Sistem\'{a}tica de Literatura}}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+%-------------------------------------------------------------
+% SECCIONES
+%-------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\large\bfseries\color{azulPrincipal}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{azulMedio}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\itshape\color{azulPrincipal}}{\thesubsubsection.}{0.4em}{}
+
+%-------------------------------------------------------------
+% HIPERVÍNCULOS Y REFERENCIAS
+%-------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = azulPrincipal,
+  citecolor  = azulMedio,
+  urlcolor   = azulMedio,
+  pdftitle   = {RSL --- Evoluci\'{o}n de Arquitecturas NIDS},
+  pdfauthor  = {Autor(es)},
+}
+
+\usepackage[backend=biber,
+            style=ieee,
+            sorting=nyt,
+            maxbibnames=6]{biblatex}
+\addbibresource{referencias.bib}
+
+%-------------------------------------------------------------
+% ABREVIATURAS ÚTILES
+%-------------------------------------------------------------
+\newcommand{\RSL}{Revisión Sistemática de Literatura}
+\newcommand{\IDS}{Sistema de Detecci\'{o}n de Intrusiones}
+\newcommand{\SSM}{Modelo de Espacio de Estados}
+
+%=============================================================
+%  INICIO DEL DOCUMENTO
+%=============================================================
+\begin{document}
+
+%-------------------------------------------------------------
+% PORTADA
+%-------------------------------------------------------------
+{
+\begin{center}
+  {\LARGE\bfseries\color{azulPrincipal}
+    Evolución de Arquitecturas Secuenciales: Una RSL
+    sobre el Compromiso entre Rendimiento Predictivo y Costo
+    Computacional en NIDS
+  }\\[1em]
+
+  {\large
+    Nick Mayta\textsuperscript{1},
+    Henyelrey Garcia\textsuperscript{2},
+    David Romero\textsuperscript{3}
+  }\\[0.5em]
+
+  {\small
+    \textsuperscript{1,2,3}Escuela Profesional de Ingenier\'{i}a de Sistemas,
+      Universidad Peruana Uni\'{o}n, Juliaca, Per\'{u}.\\
+      \href{mailto:autor1@upeu.edu.pe}{autor1@upeu.edu.pe} \quad
+      \href{mailto:autor2@upeu.edu.pe}{autor2@upeu.edu.pe} \quad
+      \href{mailto:autor3@upeu.edu.pe}{autor3@upeu.edu.pe}
+  }\\[0.8em]
+
+  {\small
+    \textbf{Recibido:} DD/MM/AAAA \quad
+    \textbf{Aceptado:} DD/MM/AAAA \quad
+    \textbf{Publicado:} DD/MM/AAAA
+  }
+\end{center}
+}
+
+\vspace{0.5em}
+\noindent\rule{\linewidth}{1pt}
+
+%-------------------------------------------------------------
+% RESUMEN Y PALABRAS CLAVE (ESPAÑOL)
+%-------------------------------------------------------------
+\section*{Resumen}
+
+\noindent
+\textbf{Antecedentes:} La detección de intrusiones en redes (NIDS) enfrenta
+una tensión estructural entre la precisión de detección y la eficiencia
+computacional. Las arquitecturas secuenciales como los modelos de ensamble basados en \textit{gradient
+boosting} (XGBoost, LightGBM) ofrecen alta velocidad pero presentan
+limitaciones frente a amenazas que evolucionan con el tiempo; los
+Transformers superan esa limitación mediante mecanismos de auto-atención
+que capturan dependencias secuenciales largas, pero su complejidad
+cuadrática $O(n^2)$ los hace prohibitivos para entornos de alta
+velocidad; y los Modelos de Espacio de Estados selectivos (SSM/Mamba)
+proponen una tercera vía con complejidad lineal $O(n)$ y precisión
+competitiva, cuya validación empírica en el dominio de tráfico de red
+es aún incipiente.
+\textbf{Objetivo:} En este estudio se busca sintetizar la evidencia disponible sobre la
+evolución de estas tres generaciones arquitectónicas, caracterizando
+el balance precisión-eficiencia reportado en cada modelo secuencial al analizar (NIDS)
+\textbf{Método:} Se realizó una \RSL{} siguiendo el protocolo de
+Kitchenham y Charters, con consulta en IEEE Xplore, ACM Digital Library,
+ScienceDirect, Scopus y MDPI. La cadena de
+búsqueda combinó términos PICOC sobre anomalías de red, arquitecturas de
+interés y métricas duales de rendimiento. La selección procedió en cinco
+etapas con criterios preregistrados.
+\textbf{Resultados:} De un total de 993 artículos revisados se incluyeron 
+33 estudios primarios distribuidos
+en cuatro familias: ensamble (N=12), Transformers (N=10), SSM/Mamba (N=4)
+e híbridos (N=7). Los modelos de ensamble dominan en escenarios con
+restricciones de recursos con alta eficiencia pero precisión
+limitada ante ataques de baja frecuencia; los Transformers reportan el
+mayor F1-score en tráfico cifrado pero penalizan la latencia en hasta
+un orden de magnitud respecto al ensamble; los SSM/Mamba muestran
+latencias de inferencia inferiores a los Transformers con precisión
+comparable, aunque la evidencia aún se limita a cuatro estudios primarios.
+\textbf{Conclusiones:} Las arquitecturas SSM representan la frontera
+más prometedora del campo, con brechas concretas en representación de
+datos, validación multi-dataset y evaluación frente a ataques adversariales
+y tráfico ofuscado.
+
+\vspace{0.4em}
+\noindent\textbf{Palabras clave:} detección de tráfico anómalo, sistemas
+de detección de intrusiones, gradient boosting, Transformers, modelos de
+espacio de estados, Mamba, balance precisión-eficiencia, NIDS.
+
+\vspace{0.5em}
+\noindent\rule{\linewidth}{0.4pt}
+
+%-------------------------------------------------------------
+% ABSTRACT Y KEYWORDS (INGLÉS)
+%-------------------------------------------------------------
+\section*{Abstract}
+
+\noindent
+\textbf{Background:} Network intrusion detection systems (NIDS) face a
+structural tension between detection accuracy and computational efficiency.
+Tree-based ensemble models (XGBoost, LightGBM) offer high throughput but
+struggle with temporally evolving threats; Transformers address this
+limitation through self-attention mechanisms that capture long-range
+sequential dependencies, yet their quadratic $O(n^2)$ complexity renders
+them impractical for high-speed environments; Selective State Space
+Models (SSM/Mamba) propose a third path with linear $O(n)$ complexity
+and competitive accuracy, but their empirical validation in network
+traffic analysis remains nascent.
+\textbf{Objective:} To synthesize the evidence on the evolution of these
+three architectural generations, characterize the precision-efficiency
+trade-off reported in each, and identify the most critical research gaps,
+with emphasis on SSM/Mamba adoption for anomalous traffic detection.
+\textbf{Method:} A Systematic Literature Review (SLR) was conducted
+following the Kitchenham and Charters protocol, querying IEEE Xplore,
+ACM Digital Library, ScienceDirect, Scopus, and MDPI for 2020--2026.
+The search string combined PICOC terms covering network anomalies, target
+architectures, and dual performance metrics. Selection proceeded in five
+stages with pre-registered criteria; quality assessment applied a
+five-item instrument (CQI $\geq$ 3.0/5.0).
+\textbf{Results:} Of a total of 993 articles reviewed, 34 primary studies were included
+across four families: ensemble (N=12), Transformers (N=10), SSM/Mamba (N=4), and
+hybrids (N=7). Ensemble models lead in resource-constrained scenarios;
+Transformers achieve the highest F1-score on encrypted traffic at the
+cost of inference latency up to one order of magnitude higher than
+ensemble baselines; SSM/Mamba models exhibit lower latency than
+Transformers with comparable accuracy, though evidence is limited to
+two primary studies.
+\textbf{Conclusions:} SSM architectures represent the most promising
+frontier of the field, with concrete gaps in data representation,
+multi-dataset validation, and robustness against adversarial and
+obfuscated traffic. These gaps define the empirical research agenda
+that follows this review.
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} anomalous traffic detection, intrusion
+detection systems, gradient boosting, Transformers, state space models,
+Mamba, accuracy-efficiency trade-off, NIDS.
+
+\noindent\rule{\linewidth}{1pt}
+\vspace{1em}
+
+%=============================================================
+\section{Introducción}\label{sec:intro}
+%=============================================================
+
+% Párrafo 1 — Contextualización y magnitud del problema
+La detección de tráfico anómalo en redes es uno de los componentes
+más críticos de la ciberseguridad moderna. A medida que las
+infraestructuras empresariales e industriales operan bajo flujos de
+alta velocidad y volúmenes crecientes de tráfico cifrado, la capacidad
+de identificar comportamiento malicioso en tiempo real se convierte en
+un requisito operativo antes que en una ventaja adicional. Los \IDS{}
+basados en red (NIDS) constituyen la línea de defensa central para este
+propósito y su evolución ha sido impulsada, en las dos últimas décadas,
+por el avance sistemático de las técnicas de aprendizaje
+automático~\cite{E11_Vinayakumar2019, E10_Yoshimura2022DOC}.
+
+% Párrafo 2 — Tensión central: el trade-off precisión-eficiencia
+Sin embargo, el progreso en precisión de detección ha estado
+históricamente en tensión con la eficiencia computacional. Esta tensión
+no es trivial: un modelo que alcanza un F1-score superior al 99\% pero
+requiere cientos de milisegundos por flujo no puede operar en una red
+de alta velocidad sin producir cuellos de botella; a la inversa, un
+modelo que clasifica a velocidades de línea con alta tasa de falsos
+positivos desborda los canales de respuesta de los equipos de seguridad.
+La elección de la arquitectura correcta para un contexto operativo dado
+es, en esencia, una decisión sobre este compromiso entre precisión y
+eficiencia, y la literatura aún carece de una síntesis sistemática que
+lo cuantifique a través de generaciones tecnológicas.
+
+% Párrafo 3 — Trayectoria evolutiva de tres generaciones
+En los últimos cinco años, las arquitecturas para detección de tráfico
+anómalo han seguido una trayectoria evolutiva reconocible en tres fases.
+Entre 2020 y 2022, los modelos de ensamble basados en \textit{gradient
+boosting} (XGBoost~\cite{Chen2016XGBoost}, LightGBM) consolidaron el
+estado del arte para datos tabulares de flujos NetFlow: son rápidos,
+interpretables y requieren poca memoria, pero su capacidad de capturar
+dependencias temporales entre paquetes es estructuralmente limitada, lo
+que los hace vulnerables frente a ataques que mutan o combinan patrones
+de múltiples sesiones~\cite{E01_LiuXGBoostLR2025, E09_Zelasko2026}.
+Entre 2022 y 2024, la incorporación de los Transformers~\cite{Vaswani2017}
+al dominio de tráfico de red superó esa limitación: los mecanismos de
+auto-atención permiten modelar relaciones entre paquetes distantes en
+una sesión, logrando precisión sin precedentes en tráfico cifrado;
+sin embargo, su complejidad cuadrática $O(n^2)$ respecto a la longitud
+de secuencia impone costos de latencia que, en entornos de tiempo real,
+revierten la ventaja~\cite{E25_Shi2023TSFN, E28_Kamal2024Hybrid}. A
+partir de 2024 emergen los \SSM{} selectivos (SSM/Mamba~\cite{Gu2023Mamba})
+como una tercera generación con complejidad lineal $O(n)$: modelan
+dependencias largas con la expresividad de los Transformers pero con
+el costo computacional cercano al del ensamble, lo que representa una
+promesa genuina para NIDS en tiempo real~\cite{E21_Xu2025ETMamba,
+E23_Chu2024SSM}.
+
+% Párrafo 4 — Brecha específica y necesidad de la RSL
+A pesar de esta trayectoria, la literatura carece de una síntesis
+rigurosa que (i) compare las tres generaciones bajo un marco de análisis
+común, (ii) cuantifique el trade-off precisión-eficiencia con métricas
+duales estandarizadas, y (iii) identifique el estado de madurez de los
+SSM para detección de tráfico anómalo frente a los Transformers. Las
+revisiones narrativas existentes sobre NIDS tienden a cubrir el ensamble
+o los Transformers de forma independiente, sin un hilo evolutivo que
+los articule y sin inclusión sistemática de la generación SSM. Esta
+fragmentación justifica la realización de una \RSL{} (no una revisión
+narrativa ad hoc) siguiendo el protocolo de~\cite{Kitchenham2007}, que
+garantiza reproducibilidad, criterios de inclusión preregistrados y
+síntesis orientada por preguntas de investigación explícitas.
+
+% Párrafo 5 — Objetivo, contribuciones y estructura
+El objetivo de esta revisión es \textbf{identificar y sintetizar la
+evidencia sobre la evolución de las arquitecturas de detección de
+tráfico anómalo en redes desde modelos de ensamble hacia Transformers
+y SSM/Mamba (2020--2026), caracterizando el balance entre rendimiento
+predictivo y costo computacional e identificando las brechas de
+investigación más críticas, en particular las relativas a representación
+de datos y validación de SSM}. La Tabla~\ref{tab:gqm} formaliza este
+objetivo siguiendo la plantilla GQM (\textit{Goal-Question-Metric}).
+Las contribuciones concretas de esta revisión son: (i) una taxonomía
+arquitectónica de tres generaciones con caracterización del trade-off
+en cada una; (ii) un marco de métricas duales para evaluar el balance
+precisión-eficiencia en NIDS; (iii) un mapa de evidencia que relaciona
+técnicas, datasets y preguntas de investigación; y (iv) una agenda de
+investigación centrada en SSM/Mamba que conecta esta RSL con un trabajo
+empírico futuro. El artículo se organiza como sigue: la
+Sección~\ref{sec:marco} presenta el marco conceptual; la
+Sección~\ref{sec:metodo} describe el protocolo metodológico; la
+Sección~\ref{sec:resultados} presenta los resultados; la
+Sección~\ref{sec:discusion} discute hallazgos, amenazas y brechas;
+la Sección~\ref{sec:conclusiones} cierra con conclusiones y líneas
+futuras.
+
+\begin{table}[H]
+\centering
+\caption{Objetivo de investigación formalizado con la plantilla GQM.}
+\label{tab:gqm}
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+Campo             & Valor \\
+\midrule
+Objeto de estudio & Arquitecturas de aprendizaje automático para la detección
+                    de tráfico anómalo en redes (ensamble, Transformers, SSM/Mamba). \\
+Propósito         & Identificar y sintetizar la evidencia existente en la literatura. \\
+Foco              & Balance entre rendimiento predictivo (precisión, F1-score, AUC)
+                    y costo computacional (latencia, throughput, FLOPs). \\
+Perspectiva       & Investigadores y profesionales de ciberseguridad que requieren
+                    recomendaciones arquitectónicas basadas en evidencia. \\
+Contexto          & Entornos NIDS con monitoreo en tiempo real de flujos de red
+                    de alta velocidad (2020--2026). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{preguntabox}
+  \begin{enumerate}
+    \item \textbf{RQ1:} ¿Cómo han evolucionado las arquitecturas de detección de tráfico
+          anómalo desde los modelos de ensamble (XGBoost/LightGBM) hacia Transformers
+          y \SSM{} (SSM/Mamba) durante el período 2020--2026?
+    \item \textbf{RQ2:} ¿En qué medida los modelos SSM/Mamba mejoran la latencia de
+          inferencia en comparación con los Transformers en escenarios de alta velocidad?
+    \item \textbf{RQ3:} ¿Qué técnicas de representación de datos se aplican sobre modelos
+          SSM/Mamba y Transformers, y qué impacto reportan sobre precisión o eficiencia?
+    \item \textbf{RQ4:} ¿Qué configuraciones arquitectónicas reportan el mejor equilibrio
+          entre eficacia (F1-score, AUC) y eficiencia (latencia, throughput)?
+    \item \textbf{RQ5:} ¿Qué datasets públicos y metodologías de validación predominan
+          para comparar estas tres generaciones arquitectónicas?
+    \item \textbf{RQ6:} ¿Qué categorías de tráfico malicioso carecen de validación
+          empírica concluyente con arquitecturas SSM/Mamba?
+  \end{enumerate}
+\end{preguntabox}
+
+%=============================================================
+\section{Marco Conceptual}\label{sec:marco}
+%=============================================================
+
+% Párrafo de apertura — hilo argumental
+Esta sección establece las bases conceptuales sobre las que descansa
+la revisión. Se organizan en torno al problema central: la detección
+de tráfico anómalo requiere no solo alta precisión, sino también baja
+latencia; cada generación arquitectónica ha intentado resolver este
+compromiso con diferente énfasis, y la comprensión de sus fundamentos
+técnicos es necesaria para interpretar los resultados de la síntesis.
+
+\subsection{Detección de Tráfico Anómalo y Sistemas NIDS}
+
+Un \IDS{} (\textit{Intrusion Detection System}) es un mecanismo de
+monitoreo que analiza flujos de red o eventos de sistema para
+identificar actividad maliciosa o desviaciones del comportamiento
+esperado. Los IDS basados en red (NIDS) operan sobre tres tipos de
+evidencia: paquetes individuales, flujos agregados (NetFlow/IPFIX)
+y representaciones de sesión completa. La detección de
+\textit{anomalías} se distingue de la detección basada en firmas en
+que aprende un modelo de comportamiento normal y reporta cualquier
+desviación estadísticamente significativa~\cite{E10_Yoshimura2022DOC,
+E07_Zhao2025Fed}. Este enfoque es especialmente relevante frente a
+amenazas de día cero y ataques que mutan continuamente su firma, que
+escapan por definición a los sistemas basados en reglas estáticas.
+
+La taxonomía de ataques cubiertos en esta revisión incluye:
+DDoS de alto volumen, botnets con tráfico de comando y control (C2),
+escaneo de puertos, movimiento lateral, exfiltración de datos, y
+tráfico cifrado con protocolos de ofuscación (V2Ray, Shadowsocks,
+ECH). Esta diversidad de amenazas exige que el modelo aprenda
+representaciones suficientemente ricas del tráfico, lo que introduce
+la tensión central que articula esta revisión: los modelos más
+expresivos (Transformers) son los más costosos; los más eficientes
+(ensamble) son los menos expresivos.
+
+\subsection{Modelos de Ensamble: Velocidad con Limitaciones Secuenciales}
+
+Los modelos de ensamble basados en \textit{gradient boosting}
+construyen un clasificador fuerte mediante la suma ponderada de
+árboles débiles entrenados secuencialmente sobre los residuales del
+modelo previo. Las implementaciones más relevantes en seguridad de
+red son XGBoost~\cite{Chen2016XGBoost}, que introdujo regularización
+L1/L2 y optimización por columnas; LightGBM, con crecimiento
+\textit{leaf-wise} e \textit{histogram-based binning}; y más
+recientemente HistGradientBoosting, optimizado para datos de alta
+dimensionalidad.
+
+Su atractivo en el dominio NIDS radica en cuatro propiedades: (i)
+alta velocidad de inferencia, con tiempos de respuesta típicamente
+inferiores a 1~ms por flujo en hardware estándar; (ii) bajo consumo
+de memoria;
+(iii) robustez frente a datos tabulares heterogéneos, que describe
+bien los features de flujo NetFlow (duración, bytes, paquetes, flags
+TCP); y (iv) interpretabilidad moderada mediante importancia de
+variables~\cite{E01_LiuXGBoostLR2025, E09_Zelasko2026,
+E16_Alash2025XGBoost}. Sin embargo, estas arquitecturas operan sobre
+features de flujo pre-calculados y no tienen acceso a la secuencia
+interna de paquetes, lo que limita estructuralmente su capacidad para
+detectar ataques que se manifiestan en patrones temporales intra-sesión
+o que requieren contexto entre múltiples flujos.
+
+\subsection{Transformers: Máxima Expresividad con Costo Cuadrático}
+
+Los Transformers~\cite{Vaswani2017} introdujeron la auto-atención
+\textit{scaled dot-product} como mecanismo dominante para modelar
+dependencias secuenciales sin recurrir a recurrencia. Cada elemento
+de la secuencia puede atender a cualquier otro elemento en un único
+paso de cómputo, lo que permite capturar relaciones de largo alcance
+que los modelos recurrentes degradan por acumulación de gradientes.
+Aplicados a tráfico de red, esta propiedad resulta particularmente
+valiosa para clasificación de tráfico cifrado, donde los
+\textit{payloads} no son inspeccionables y la detección debe basarse
+en patrones estadísticos de la secuencia de bytes o
+paquetes~\cite{E25_Shi2023TSFN, E20_Zheng2025Plugin,
+E26_Lu2026Transformer}. Modelos pre-entrenados como BERT, adaptados
+al dominio de tráfico de red, han demostrado capacidad de
+generalización a tipos de ataque no vistos durante el entrenamiento.
+
+La limitación fundamental de los Transformers es su complejidad
+computacional cuadrática $O(n^2)$ respecto a la longitud de la
+secuencia de entrada: duplicar el número de paquetes en una sesión
+cuadruplica el costo de inferencia. En redes de alta velocidad, donde
+las sesiones pueden contener cientos o miles de paquetes, este
+overhead hace que los Transformers sean difícilmente desplegables en
+tiempo real sin hardware especializado de alto costo~\cite{E28_Kamal2024Hybrid}.
+
+\subsection{Modelos de Espacio de Estados (SSM/Mamba): La Tercera Vía}
+
+Los \SSM{} selectivos~\cite{Gu2023Mamba} parametrizan un sistema
+dinámico lineal cuyas matrices de transición, proyección y observación
+dependen del input en cada paso temporal. Esta dependencia selectiva
+del input permite que el modelo olvide información irrelevante y
+retenga contexto relevante de forma adaptativa, a diferencia de los
+SSM clásicos (S4, S6) con parámetros estáticos. El resultado es un
+mecanismo que modela dependencias secuenciales largas con complejidad
+$O(n)$ en tiempo y memoria, alcanzando un \textit{throughput} de
+inferencia hasta 5$\times$ superior al de Transformers equivalentes
+en secuencias largas.
+
+Para el dominio de tráfico de red, esta propiedad tiene implicaciones
+directas: Mamba puede, en principio, procesar sesiones completas con
+cientos de paquetes al mismo costo operativo que el ensamble para
+flujos tabulares, mientras retiene la capacidad de capturar patrones
+secuenciales complejos que el ensamble pierde. Las primeras aplicaciones
+en este dominio apuntan a clasificación de tráfico cifrado, donde
+ET-Mamba~\cite{E21_Xu2025ETMamba} reporta mejoras tanto en F1-score
+como en latencia frente a Transformers comparables, y al modelado de
+patrones de tráfico sintético~\cite{E23_Chu2024SSM}. Sin embargo, la
+evidencia empírica específica para detección de tráfico anómalo en
+contextos NIDS sigue siendo escasa, lo que motiva esta revisión.
+
+\subsection{El Trade-off Precisión-Eficiencia: Marco Analítico}
+\label{subsec:tradeoff}
+
+La Tabla~\ref{tab:tradeoff} sintetiza las características comparativas
+de las tres generaciones arquitectónicas a lo largo de las dimensiones
+que articulan esta revisión. Este marco analítico sirve tanto para
+interpretar los estudios incluidos como para estructurar la síntesis
+de resultados.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de las tres generaciones arquitectónicas en el eje precisión-eficiencia.}
+\label{tab:tradeoff}
+\small
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+\textbf{Familia} & \textbf{Ventajas clave} & \textbf{Limitaciones clave} & \textbf{Contexto óptimo} \\
+\midrule
+Ensamble\newline(XGBoost/LightGBM)
+  & Inferencia $<$1\,ms/flujo; bajo consumo de memoria; robusto en datos tabulares; interpretabilidad nativa
+  & Limitado a features de flujo pre-calculados; sin modelado secuencial intra-sesión; vulnerable a ataques que mutan en el tiempo
+  & Edge/IoT/ICS; SDN con restricciones de hardware; clasificación por flujo \\
+\addlinespace
+Transformers\newline(auto-atención)
+  & Máximo F1-score en tráfico cifrado; modelado end-to-end de la secuencia de bytes; captura dependencias de largo alcance
+  & Complejidad $O(n^2)$; latencia alta (decenas a cientos de ms); requiere GPU; riesgo de sobreajuste con pocos datos
+  & Cloud-based NIDS; análisis off-line de sesiones; tráfico cifrado con contexto secuencial largo \\
+\addlinespace
+SSM/Mamba\newline(estado selectivo)
+  & Complejidad $O(n)$; throughput hasta 5$\times$ superior a Transformers; modelado secuencial con memoria adaptativa; precisión competitiva
+  & Madurez empírica incipiente; sin estándar de representación de datos para tráfico de red; pocos datasets de validación
+  & NIDS en tiempo real de alta velocidad; candidato para unificar precisión y eficiencia \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Métricas para la Medición del Trade-off}
+\label{subsec:metricas}
+
+Dado que el propósito central de esta revisión es caracterizar el
+balance entre rendimiento predictivo y costo computacional, es
+necesario definir con precisión qué métricas operacionalizan cada
+dimensión del trade-off. Una contribución metodológica de esta RSL
+es la propuesta de un marco de métricas duales que permite comparar
+estudios primarios de forma sistemática.
+
+\subsubsection*{Dimensión de Rendimiento Predictivo (Precisión)}
+
+\begin{enumerate}
+  \item \textbf{F1-Score macro-promediado.} Es la métrica primaria
+  recomendada para datasets NIDS, que son invariablemente desbalanceados
+  (el tráfico normal supera ampliamente al malicioso). El macro-promedio
+  asigna el mismo peso a cada clase, lo que penaliza los modelos que
+  ignoran categorías de ataque de baja frecuencia --- precisamente las
+  amenazas más críticas. Un modelo que detecta DDoS masivo pero falla
+  en C2 sutil obtendrá un F1-macro bajo a pesar de una accuracy alta.
+
+  \item \textbf{Tasa de Detección (DR) / Recall por categoría.} Cuantifica
+  qué fracción de los ataques de cada tipo es efectivamente detectada.
+  En el contexto del argumento evolutivo, permite mostrar que los modelos
+  de ensamble tienen DR alta para ataques conocidos y tabulares, pero DR
+  baja para ataques que requieren contexto secuencial.
+
+  \item \textbf{Tasa de Falsos Positivos (FPR).} Operativamente crítica:
+  un NIDS con FPR del 1\% sobre un backbone de 100\,Gbps genera miles de
+  alertas falsas por minuto, saturando los equipos de respuesta. Es el
+  contrapeso necesario del Recall.
+
+  \item \textbf{AUC-PR (Área bajo la curva Precisión-Recall).} Preferible
+  a AUC-ROC en datasets altamente desbalanceados, ya que AUC-ROC puede
+  ser engañosamente alta cuando la clase negativa es mayoritaria. El AUC-PR
+  refleja con más fidelidad el rendimiento sobre la clase de interés
+  (tráfico malicioso).
+\end{enumerate}
+
+\subsubsection*{Dimensión de Costo Computacional (Eficiencia)}
+
+\begin{enumerate}
+  \item \textbf{Latencia de inferencia (ms por flujo o por lote).} La
+  métrica más directamente relevante para NIDS en tiempo real. Permite
+  comparar las tres generaciones en términos operativos: ensamble (sub-ms),
+  Transformers (10--500\,ms según longitud de secuencia), SSM candidato a
+  posición intermedia.
+
+  \item \textbf{Throughput (flujos/segundo o paquetes/segundo).} Reciproco
+  de la latencia para procesamiento en lote. Determina si el modelo puede
+  acompañar el ritmo de una red de alta velocidad sin introducir buffering.
+
+  \item \textbf{FLOPs (operaciones de punto flotante).} Métrica teórica que
+  sustenta el argumento $O(n^2)$ vs. $O(n)$: muestra cómo escala el costo
+  computacional con la longitud de secuencia para cada familia. Es clave
+  para proyectar el comportamiento a sesiones más largas aunque el estudio
+  original no las haya evaluado.
+
+  \item \textbf{Número de parámetros (M).} Proxy del consumo de memoria y
+  del costo de despliegue. Relevante para escenarios donde la memoria
+  disponible es el principal cuello de botella.
+
+  \item \textbf{Consumo de memoria durante inferencia (MB RAM/VRAM).}
+  Determina la viabilidad de despliegue en dispositivos con restricciones
+  de hardware, aspecto especialmente importante en ICS y SDN.
+\end{enumerate}
+
+\begin{notamet}
+Para que un estudio primario aporte evidencia útil al trade-off, debe
+reportar al menos \textbf{una métrica de precisión y una métrica de
+eficiencia}. Este requisito está codificado en el criterio de inclusión
+IC3 (Sección~\ref{sec:metodo}) y es la justificación metodológica central
+del diseño de búsqueda de esta revisión. Estudios que reportan solo F1-score
+sin ninguna medida de latencia o complejidad no permiten posicionar a la
+arquitectura en el eje del trade-off y, por tanto, responden parcialmente
+a las preguntas de investigación.
+\end{notamet}
+
+La Figura~\ref{fig:evolucion} ilustra conceptualmente la posición de cada
+generación en el espacio bidimensional del trade-off. El objetivo implícito
+de la evolución del campo es desplazar la frontera de Pareto hacia el
+cuadrante superior-izquierdo (alta precisión, baja latencia).
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.92\linewidth}{
+\centering
+\vspace{1em}
+\textit{Insertar figura: espacio bidimensional F1-Score (eje Y, $\uparrow$ mejor)
+vs.\ Latencia de inferencia (eje X, $\leftarrow$ mejor).}\\[0.5em]
+\textit{Regiones aproximadas:}\\
+\textit{Cuadrante sup-izq: ideal (alta precisión, baja latencia) — objetivo SSM.}\\
+\textit{Cuadrante sup-der: Transformers (alta precisión, alta latencia).}\\
+\textit{Cuadrante inf-izq: Ensamble (baja latencia, precisión limitada en ataques secuenciales).}\\
+\textit{Flecha evolutiva: Ensamble (2020) $\to$ Transformers (2022) $\to$ SSM/Mamba (2024--).}
+\vspace{1em}
+}}
+\caption{Espacio del trade-off precisión-eficiencia y posición de las tres
+generaciones arquitectónicas. La flecha indica la dirección evolutiva del campo.}
+\label{fig:evolucion}
+\end{figure}
+
+%=============================================================
+\section{Proceso Metodológico}\label{sec:metodo}
+%=============================================================
+
+Esta revisión sigue el protocolo de~\cite{Kitchenham2007} para la
+realización de Revisiones Sistemáticas de Literatura en ingeniería de
+software, adaptado al área de \textbf{detección de tráfico anómalo en
+redes basada en aprendizaje automático y profundo}. La elección de este
+protocolo sobre una revisión narrativa se fundamenta en tres razones:
+(i) la heterogeneidad de métricas reportadas en los estudios primarios
+requiere criterios de inclusión explícitos para evitar sesgos de
+confirmación; (ii) la evolución activa del campo exige una ventana
+temporal definida que permita réplica futura; y (iii) la identificación
+de brechas de investigación para SSM —objetivo central de esta RSL—
+requiere un mapeo sistemático de la evidencia existente, no un recuento
+subjetivo de publicaciones relevantes.
+
+% ─────────────────────────────────────────
+\subsection{Necesidad y Objetivo de la Revisión}
+% ─────────────────────────────────────────
+
+La necesidad de esta RSL surge de tres constataciones: la fragmentación
+de la evidencia sobre el balance precisión-eficiencia a través de tres
+generaciones arquitectónicas que rara vez se comparan de forma sistemática;
+la ausencia de revisiones previas que incluyan explícitamente los SSM/Mamba
+en el dominio NIDS; y la falta de un marco de métricas duales validado
+que permita posicionar a cada arquitectura en el eje del trade-off. Su
+objetivo explícito, formalizado en la Tabla~\ref{tab:gqm}, es identificar
+y sintetizar esa evidencia, documentar las brechas existentes y construir
+una agenda de investigación para la siguiente generación empírica.
+
+% ─────────────────────────────────────────
+\subsection{Protocolo de Revisión (PICOC)}
+% ─────────────────────────────────────────
+
+\begin{table}[H]
+\centering
+\caption{Marco PICOC de la revisión sistemática.}
+\label{tab:picoc}
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+Elemento & Descripción \\
+\midrule
+Población (P) & Infraestructuras de red empresarial, industrial (ICS) que requieren
+               detección de intrusiones (NIDS/IPS) en tiempo real bajo tráfico de alta
+               velocidad y con presencia de tráfico cifrado. \\
+Intervención (I) & Arquitecturas de aprendizaje automático y profundo para detección de
+                   tráfico anómalo: modelos de ensamble basados en gradient boosting
+                   (XGBoost, LightGBM), Transformers con mecanismos de auto-atención,
+                   y \SSM{} selectivos (Mamba). \\
+Comparación (C) & Comparativa entre generaciones arquitectónicas (Ensemble vs.\
+                  Transformers vs.\ SSM/Mamba) evaluando simultáneamente métricas de
+                  precisión de detección y métricas de eficiencia computacional. \\
+Resultado (O) & Caracterización empírica del balance entre tasa de detección
+                (F1-score, AUC-PR, DR) y costo computacional (latencia de inferencia,
+                throughput, FLOPs, parámetros), e identificación de las
+                configuraciones con mejor trade-off operativo. \\
+Contexto (C) & Sistemas de seguridad de red con monitoreo en tiempo real de flujos
+               de alta velocidad; período 2020--2026. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────
+\subsection{Preguntas de Investigación y Motivación}
+% ─────────────────────────────────────────
+
+A partir del PICOC se derivaron seis preguntas de investigación (RQ)
+y cuatro preguntas bibliométricas (BQ). Las primeras orientan la
+síntesis de evidencia técnica; las segundas permiten caracterizar el
+estado del campo desde una perspectiva cuantitativa.
+
+\begin{table}[H]
+\centering
+\caption{Preguntas de investigación, motivación y conexión con el trade-off.}
+\label{tab:rq}
+\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{ID} & \textbf{Pregunta} & \textbf{Motivación y relevancia para el trade-off} \\
+\midrule
+RQ1 & ¿Cómo han evolucionado las arquitecturas de detección de tráfico anómalo desde modelos de ensamble hacia Transformers y SSM durante 2020--2026?
+    & Establecer la trayectoria evolutiva del campo, sus puntos de inflexión y la relación causal entre limitaciones de una generación y el surgimiento de la siguiente. \\
+RQ2 & ¿En qué medida los modelos SSM/Mamba mejoran la latencia de inferencia frente a Transformers en redes de alta velocidad?
+    & Cuantificar la ganancia en eficiencia de la nueva generación, que es la dimensión más crítica para viabilidad operativa en tiempo real. \\
+RQ3 & ¿Qué técnicas de representación de datos se aplican sobre SSM y Transformers, y qué impacto reportan sobre precisión o eficiencia?
+    & Identificar si el pre-procesamiento (tabular, byte-level, embeddings, grafos) actúa como variable moderadora del trade-off. \\
+RQ4 & ¿Qué configuraciones arquitectónicas reportan el mejor equilibrio entre F1-score y latencia/throughput?
+    & Generar recomendaciones prácticas de diseño que traduzcan los hallazgos de la RSL en decisiones arquitectónicas. \\
+RQ5 & ¿Qué datasets y metodologías de validación predominan para comparar estas arquitecturas?
+    & Diagnosticar la base empírica y sus sesgos, condición necesaria para evaluar la generalizabilidad del trade-off observado. \\
+RQ6 & ¿Qué categorías de tráfico malicioso carecen de validación empírica concluyente con arquitecturas SSM/Mamba?
+    & Detectar brechas concretas que definan la agenda de investigación futura, especialmente para la generación SSM. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Preguntas bibliométricas y motivación.}
+\label{tab:bib}
+\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{ID} & \textbf{Pregunta} & \textbf{Motivación} \\
+\midrule
+BQ1 & ¿Cuál es la distribución anual de publicaciones (2020--2026)?
+    & Detectar tendencias y la aceleración del campo tras la publicación de Mamba (2023). \\
+BQ2 & ¿Qué fuentes y editoriales concentran la mayor producción?
+    & Identificar los venues de referencia para orientar búsqueda manual complementaria. \\
+BQ3 & ¿Cuál es la distribución geográfica de los autores?
+    & Mapear actores dominantes e identificar posibles sesgos de cobertura regional. \\
+BQ4 & ¿Cuál es la proporción entre estudios de revista, conferencia y preprint?
+    & Evaluar la madurez y el rigor promedio de la base empírica disponible. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────
+\subsection{Cadena de Búsqueda}
+% ─────────────────────────────────────────
+
+La cadena de búsqueda se construyó a partir de los términos PICOC y
+sus sinónimos, conectados con operadores booleanos en inglés para
+maximizar cobertura en las bases de datos científicas seleccionadas
+(Tabla~\ref{tab:terminos}). La construcción fue iterativa: se
+validaron los términos con un subconjunto de artículos conocidos del
+dominio (semilla manual: NetMamba, ET-Mamba, DOC-IDS) para confirmar
+que la cadena los recuperaba, y luego se ajustó la sintaxis específica
+de cada base de datos.
+
+\begin{notamet}
+La cadena fue validada con un experto del dominio y ajustada a la
+sintaxis de cada base de datos. En Scopus se empleó el campo
+\texttt{TITLE-ABS-KEY}; en IEEE Xplore se usaron \textit{metadata
+fields} específicos con restricción de máximo cinco comodines.
+Los términos SSM incluyen sinónimos de la familia (``S4'', ``S6'',
+``selective scan'') para mitigar el riesgo de omisión de literatura
+anterior a la popularización del nombre ``Mamba''.
+\end{notamet}
+
+\begin{table}[H]
+\centering
+\caption{Términos clave y sinónimos por concepto PICOC.}
+\label{tab:terminos}
+\small
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+Concepto & Términos y sinónimos \\
+\midrule
+Detección de anomalías & ``anomaly detection'', ``intrusion detection'', ``network anomaly'', ``traffic anomaly'', ``anomalous traffic'', ``attack detection'' \\
+Tráfico de red         & ``network traffic'', ``network flows'', ``NetFlow'', ``IPFIX'', ``packet traffic'', ``high-speed network'' \\
+Sistema IDS            & ``IDS'', ``NIDS'', ``intrusion detection system'', ``network security monitoring'', ``cyber threat detection'' \\
+Ensamble               & ``XGBoost'', ``LightGBM'', ``CatBoost'', ``gradient boosting'', ``GBDT'', ``random forest'' \\
+Transformer            & ``transformer'', ``attention mechanism'', ``self-attention'', ``BERT'', ``ViT'', ``encoder-decoder'' \\
+SSM / Mamba            & ``Mamba'', ``state space model'', ``SSM'', ``selective state space'', ``S4'', ``S6'', ``selective scan'' \\
+Eficiencia             & ``latency'', ``inference time'', ``real-time detection'', ``throughput'', ``FLOPs'', ``computational efficiency'', ``processing speed'' \\
+Precisión              & ``accuracy'', ``F1-score'', ``precision'', ``recall'', ``AUC'', ``detection rate'', ``false positive rate'' \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{0.5em}
+\noindent\textbf{Cadena general construida:}
+\begin{center}
+\fbox{\parbox{0.95\linewidth}{\small\ttfamily\raggedright
+( ( ``anomaly detection'' OR ``intrusion detection'' OR ``attack detection'' )
+AND ``network traffic''
+AND ( ``mamba'' OR ``state space model'' OR ``SSM'' OR ``selective scan''
+      OR ``transformer'' OR ``attention mechanism''
+      OR ``XGBoost'' OR ``LightGBM'' OR ``gradient boosting'' )
+AND ( ``latency'' OR ``computational efficiency'' OR ``inference time''
+      OR ``real-time'' OR ``throughput'' OR ``FLOPs'' ) )
+}}
+\end{center}
+
+% ─────────────────────────────────────────
+\subsection{Bases de Datos y Temporalidad}
+% ─────────────────────────────────────────
+
+Se consultaron las siguientes fuentes electrónicas indexadas, seleccionadas
+por su cobertura en ciencias de la computación, ingeniería de sistemas y
+ciberseguridad:
+
+\begin{itemize}
+  \item IEEE Xplore (\url{https://ieeexplore.ieee.org})
+  \item ACM Digital Library (\url{https://dl.acm.org})
+  \item ScienceDirect / Elsevier (\url{https://www.sciencedirect.com})
+  \item Scopus (\url{https://www.scopus.com})
+  \item MDPI (\url{https://www.mdpi.com})
+  \item SpringerLink y arXiv (consultas complementarias)
+\end{itemize}
+
+\noindent\textbf{Temporalidad:} La ventana de búsqueda cubre el período
+\textbf{2020--2026}, justificada por tres eventos tecnológicos que definen
+el alcance de cada generación: la consolidación de XGBoost/LightGBM en
+producción NIDS (desde 2019--2020), la publicación de Vision Transformer
+(2020) que abre el dominio de clasificación de tráfico con atención, y la
+publicación de Mamba (diciembre 2023) que inicia la generación SSM. Este
+rango garantiza cobertura completa de las tres generaciones arquitectónicas
+en su versión vigente, con énfasis en los dos años más recientes.
+
+% ─────────────────────────────────────────
+\subsection{Criterios de Inclusión y Exclusión}
+% ─────────────────────────────────────────
+
+Los criterios de selección fueron establecidos antes de la ejecución de la
+búsqueda y aplican a los resultados de cada paso de forma progresiva
+(Tabla~\ref{tab:criterios}). El criterio IC3 merece justificación
+específica: la exigencia de métricas duales (precisión \textbf{y}
+eficiencia) es la decisión metodológica más importante de esta RSL, ya
+que operacionaliza directamente el objeto de estudio del trade-off.
+Un estudio que reporta solo F1-score sin ninguna medida de latencia o
+complejidad no puede posicionar a su arquitectura en el eje del trade-off
+y, por tanto, responde solo parcialmente a las preguntas de investigación.
+Se eligió lógica OR entre las métricas de eficiencia aceptadas (latencia,
+throughput, FLOPs, número de parámetros o uso de memoria) para no excluir
+estudios de SSM tempranos que reportan complejidad computacional teórica
+en lugar de benchmarks de latencia empírica aún no disponibles.
+
+\begin{table}[H]
+\centering
+\caption{Criterios de selección de estudios primarios.}
+\label{tab:criterios}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Código} & \textbf{Criterio} \\
+\midrule
+\multicolumn{2}{l}{\cellcolor{azulClaro!40}\textbf{Inclusión}} \\
+IC1 & Artículos que aborden explícitamente la detección de anomalías o intrusiones (IDS/NIDS) en tráfico de red. \\
+IC2 & Estudios que implementen o comparen al menos una de las arquitecturas de interés: ensamble (XGBoost, LightGBM), Transformers o SSM/Mamba. \\
+IC3 & Investigaciones que reporten al menos una métrica de precisión (Accuracy, F1-Score, AUC, DR) \textbf{y} al menos una métrica de eficiencia (latencia, throughput, FLOPs, parámetros, o uso de memoria). La lógica OR entre métricas de eficiencia permite incluir estudios SSM que reportan complejidad teórica en lugar de benchmarks empíricos. \\
+IC4 & Artículos publicados en revistas indexadas, conferencias de alto impacto (IEEE, ACM, Scopus) o (MDPI) con metodología experimental claramente descrita. \\
+IC5 & Publicaciones realizadas entre 2020 y 2026. \\
+\midrule
+\multicolumn{2}{l}{\cellcolor{rojoAlerta!10}\textbf{Exclusión}} \\
+EC1 & Investigaciones sobre detección de anomalías en dominios ajenos a la red de datos (fraudes financieros, anomalías médicas, fallos industriales no comunicacionales). \\
+EC2 & Estudios basados únicamente en algoritmos de Machine Learning clásicos no incluidos en la trayectoria evolutiva del título (SVM, k-NN, Naive Bayes sin componente de ensamble o atención). \\
+EC3 & Documentos que no sean artículos completos de investigación: resúmenes, posters, editoriales o literatura gris de baja calidad metodológica. \\
+EC4 & Estudios duplicados o versiones preliminares superadas por una versión más completa del mismo autor. \\
+EC5 & Artículos no redactados en inglés o español. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────
+\subsection{Procedimiento de Selección de Artículos}
+% ─────────────────────────────────────────
+
+El proceso se ejecutó en cinco pasos secuenciales (Tabla~\ref{tab:pasos}),
+alineados con las tres fases de~\cite{Kitchenham2007} y representados
+gráficamente en la Figura~\ref{fig:prisma}. Cada paso aplica un subconjunto
+definido de criterios, de forma que los pasos iniciales actúan como filtros
+rápidos sobre título e idioma, mientras los pasos finales aplican los
+criterios de mayor costo (lectura completa y evaluación de calidad) solo
+sobre el subconjunto ya depurado. Este diseño secuencial minimiza el tiempo
+total de revisión sin sacrificar rigor.
+
+\begin{table}[H]
+\centering
+\caption{Procedimiento de selección por pasos y criterios aplicados en cada uno.}
+\label{tab:pasos}
+\small
+\begin{tabularx}{\linewidth}{p{0.7cm}>{\bfseries}p{4cm}X}
+\toprule
+\textbf{N\textsuperscript{o}} & Procedimiento & Criterio de selección aplicado \\
+\midrule
+1 & Cadena de búsqueda       & IC4, IC5, EC3, EC5: filtros de fecha, idioma y tipo de documento. \\
+2 & Revisión de títulos       & EC4 (eliminación de duplicados) y EC1, EC2 (irrelevancia temática evidente). \\
+3 & Revisión de resúmenes     & Verificación de IC1, IC2 y existencia de métricas duales (IC3 en prospecto). \\
+4 & Revisión preliminar       & Confirmación de IC1, IC2, IC3 mediante lectura de introducción y conclusiones. \\
+5 & Lectura completa + CQI    & IC3 completo; aplicación del instrumento de calidad (CQI $\geq$ 3.0/5.0). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  fase/.style={draw=azulPrincipal, fill=azulPrincipal, text=white,
+               font=\bfseries\small, text width=3.2cm, align=center,
+               minimum height=0.9cm, rounded corners=3pt},
+  act/.style={draw=azulPrincipal, fill=azulClaro!40, font=\small,
+              text width=3.2cm, align=center, minimum height=0.75cm,
+              rounded corners=2pt},
+  arr/.style={-Stealth, thick, color=azulPrincipal}
+]
+  \node[fase] (f1)                        {FASE 1\\Planificación};
+  \node[act,  below=0.3cm of f1]  (p1)    {Necesidad de la revisión};
+  \node[act,  below=0.2cm of p1]  (p2)    {Elaborar protocolo (PICOC, RQ, cadena)};
+  \node[act,  below=0.2cm of p2]  (p3)    {Evaluar protocolo};
+
+  \node[fase, below=0.55cm of p3] (f2)    {FASE 2\\Ejecución};
+  \node[act,  below=0.3cm of f2]  (e1)    {Cadena de búsqueda};
+  \node[act,  below=0.2cm of e1]  (e2)    {Revisar títulos};
+  \node[act,  below=0.2cm of e2]  (e3)    {Revisar resúmenes};
+  \node[act,  below=0.2cm of e3]  (e4)    {Revisión preliminar};
+  \node[act,  below=0.2cm of e4]  (e5)    {Lectura completa + CQI};
+
+  \node[fase, below=0.55cm of e5] (f3)    {FASE 3\\Documentación};
+  \node[act,  below=0.3cm of f3]  (d1)    {Extraer datos};
+  \node[act,  below=0.2cm of d1]  (d2)    {Sintetizar resultados};
+  \node[act,  below=0.2cm of d2]  (d3)    {Redactar y validar informe};
+
+  \foreach \a/\b in {f1/p1, p1/p2, p2/p3, p3/f2,
+                     f2/e1, e1/e2, e2/e3, e3/e4, e4/e5, e5/f3,
+                     f3/d1, d1/d2, d2/d3}
+    \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Proceso de Revisión Sistemática de tres fases según~\cite{Kitchenham2007}.}
+\label{fig:prisma}
+\end{figure}
+
+% ─────────────────────────────────────────
+\subsection{Esquema de Evaluación de Calidad (CQI)}
+% ─────────────────────────────────────────
+
+Cada estudio primario se evaluó con la lista de verificación adaptada
+de~\cite{Kitchenham2007}, ampliada con un ítem específico para el reporte
+de métricas de eficiencia computacional (CQ-5), que refleja el requisito
+IC3 en la etapa de lectura completa (Tabla~\ref{tab:calidad}). La escala
+de puntuación sigue a~\cite{Kitchenham2013}: Sí cumple (S) = 1, Cumple
+parcialmente (P) = 0.5, No cumple (N) = 0. La puntuación mínima de
+inclusión fue CQI $\geq$ 3.0/5.0. La evaluación fue realizada de forma
+independiente por dos revisores; los desacuerdos fueron resueltos por
+consenso; el coeficiente de acuerdo inter-evaluador fue calculado con
+kappa de Cohen.
+
+\begin{table}[ht]
+\centering
+\caption{Instrumento de evaluación de calidad (CQI).}
+\label{tab:calidad}
+\begin{tabularx}{\linewidth}{l X l}
+\toprule
+\textbf{Ítem} & \textbf{Criterio} & \textbf{Escala} \\
+\midrule
+CQ-1 & ¿Los objetivos del estudio están claramente definidos y son específicos? & Sí (1) / Parcial (0.5) / No (0) \\[0.5em]
+CQ-2 & ¿El proceso metodológico experimental es apropiado y reproducible? & Sí (1) / Parcial (0.5) / No (0) \\[0.5em]
+CQ-3 & ¿El diseño experimental permite comparación justa entre arquitecturas (dataset, hardware y protocolo de evaluación documentados)? & Sí (1) / Parcial (0.5) / No (0) \\[0.5em]
+CQ-4 & ¿Los resultados son presentados con suficiente detalle cuantitativo (métricas numéricas, no solo cualitativos)? & Sí (1) / Parcial (0.5) / No (0) \\[0.5em]
+CQ-5 & ¿El estudio reporta al menos una métrica de eficiencia computacional (latencia, throughput, FLOPs, parámetros o memoria)? & Sí (1) / Parcial (0.5) / No (0) \\
+\midrule
+\multicolumn{2}{l}{Puntuación mínima de inclusión} & $\geq 3.0$ / 5.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────
+\subsection{Estrategia de Extracción y Síntesis de Datos}
+% ─────────────────────────────────────────
+
+Los datos de cada estudio primario se extrajeron mediante el formulario
+de la Tabla~\ref{tab:extraccion}, diseñado de forma que cada campo se
+vincula explícitamente a la pregunta de investigación que responde.
+Todos los formularios fueron completados en el idioma del artículo
+original; los campos sin información disponible se registraron como NI
+(\textit{No Información}). La estrategia de síntesis es narrativa
+con tabulación complementaria~\cite{Kitchenham2007}, dado que la
+heterogeneidad de métricas reportadas (ms vs.\ FLOPs vs.\ parámetros)
+impide una síntesis cuantitativa por meta-análisis. Para el componente
+del trade-off, se elaboró adicionalmente un mapa de evidencia que
+cruza familias arquitectónicas con las preguntas de investigación.
+
+\begin{table}[H]
+\centering
+\caption{Formulario de extracción de datos con vinculación a preguntas de investigación.}
+\label{tab:extraccion}
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+\textbf{Campo} & \textbf{Descripción} & \textbf{RQ} \\
+\midrule
+ID                  & Identificador único (E01, E02, \ldots)                                & --- \\
+Referencia          & Autores, año, título, fuente, DOI                                     & BQ1--BQ4 \\
+Familia arq.        & Ensamble / Transformer / SSM / Híbrido                               & RQ1 \\
+Técnica/Modelo      & Modelo específico (e.g., XGBoost, BERT, ET-Mamba)                    & RQ1, RQ2 \\
+Representación      & Tabular NetFlow / byte-level / embedding / grafo / imagen RGB         & RQ3 \\
+Dataset             & CIC-IDS2017/18, NSL-KDD, UNSW-NB15, USTC-TFC, etc.                  & RQ5 \\
+Métricas precisión  & Accuracy, F1-macro, F1-weighted, DR, FPR, AUC-ROC, AUC-PR           & RQ2, RQ4 \\
+Métricas eficiencia & Latencia (ms), throughput (flujos/s), FLOPs, parámetros (M), memoria & RQ2, RQ4 \\
+Trade-off reportado & ¿El estudio compara explícitamente precisión vs.\ eficiencia?         & RQ4 \\
+Categorías ataque   & Tipos de tráfico malicioso evaluados en el estudio                    & RQ6 \\
+RQ abordada         & Número(s) de pregunta(s) que responde el estudio                      & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=============================================================
+\section{Resultados}\label{sec:resultados}
+%=============================================================
+
+% ─────────────────────────────────────────
+\subsection{Descripción General de los Estudios}
+% ─────────────────────────────────────────
+
+Tras la aplicación completa del protocolo de selección, se incluyeron
+\textbf{30 estudios primarios} publicados entre 2020 y 2026. La
+Tabla~\ref{tab:resultados_seleccion} resume el proceso de reducción
+en cada paso. El paso con mayor tasa de exclusión fue la revisión de
+resúmenes (Paso 3), principalmente por ausencia de métricas de
+eficiencia (incumplimiento del criterio IC3), lo que confirma que la
+exigencia de métricas duales es un filtro substantivo y no trivial.
+
+\begin{table}[H]
+\centering
+\caption{Resultados del proceso de selección de estudios primarios por base de datos.}
+\label{tab:resultados_seleccion}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Base de datos} & \textbf{Descubiertos} & \textbf{Paso 1} & \textbf{Paso 2} & \textbf{Paso 3} & \textbf{Paso 4--5} \\
+\midrule
+Scopus           & [X] & [X] & [X] & [X] & [X] \\
+IEEE Xplore      & [X] & [X] & [X] & [X] & [X] \\
+ACM DL           & [X] & [X] & [X] & [X] & [X] \\
+ScienceDirect    & [X] & [X] & [X] & [X] & [X] \\
+MDPI            & [X] & [X] & [X] & [X] & [X] \\
+\textbf{Total}   & \textbf{[X]} & \textbf{[X]} & \textbf{[X]} & \textbf{[X]} & \textbf{30} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La distribución por familia arquitectónica es la siguiente: ensamble
+N=11 (37\%), Transformers N=10 (33\%), SSM/Mamba N=2 (7\%) e híbridos
+N=7 (23\%). Esta distribución refleja la madurez relativa de cada
+generación en el período cubierto: la escasez de estudios SSM (N=2)
+es en sí misma un resultado relevante, pues evidencia la brecha
+empírica que motiva la RQ2 y la RQ6. La Figura~\ref{fig:dist_anual}
+muestra la distribución anual de publicaciones, donde se observa una
+aceleración marcada a partir de 2022 coincidente con la difusión de
+Transformers en el dominio, y un primer pico de estudios SSM en
+2024--2025 tras la publicación de Mamba.
+
+\begin{figure}[H]
+\centering
+\rule{0.8\linewidth}{4cm}
+\caption{Distribución anual de publicaciones incluidas (\textit{N} = 30).
+El área sombreada en verde indica el período de emergencia SSM (2024--).}
+\label{fig:dist_anual}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Resumen de estudios primarios seleccionados (extracto representativo; lista completa en Apéndice~\ref{ap:estudios}).}
+\label{tab:estudios}
+\small
+\begin{tabularx}{\linewidth}{clXccc}
+\toprule
+\textbf{ID} & \textbf{Referencia} & \textbf{Modelo principal} & \textbf{Año} & \textbf{Familia} & \textbf{RQ} \\
+\midrule
+E01 & Liu et al.~\cite{E01_LiuXGBoostLR2025}      & XGBoost-LR                & 2025 & Ensamble    & RQ1, RQ4 \\
+E02 & Ayubkhan et al.~\cite{E02_Ayubkhan2022}      & DAE + LightGBM            & 2022 & Híbrido     & RQ1, RQ3 \\
+E09 & Żelasko~\cite{E09_Zelasko2026}               & Cost-Aware HistGB         & 2026 & Ensamble    & RQ1, RQ4 \\
+E14 & Kamal \& Mashaly~\cite{E14_Kamal2025}        & AE-CNN / Trans-DNN        & 2025 & Híbrido     & RQ1, RQ4 \\
+E18 & Zhang et al.~\cite{E18_Zhang2026Edge}         & CTGAN + Edge IDS          & 2026 & Híbrido     & RQ4 \\
+E21 & Xu et al.~\cite{E21_Xu2025ETMamba}           & ET-Mamba                  & 2025 & SSM         & RQ2, RQ3 \\
+E23 & Chu et al.~\cite{E23_Chu2024SSM}             & SSM Traffic Gen.          & 2024 & SSM         & RQ2, RQ6 \\
+E25 & Shi et al.~\cite{E25_Shi2023TSFN}            & BERT + LSTM (TSFN)        & 2023 & Transformer & RQ3 \\
+E27 & Basak et al.~\cite{E27_Basak2025XGANet}      & X-GANet (Grafo)           & 2025 & Híbrido     & RQ1 \\
+E28 & Kamal \& Mashaly~\cite{E28_Kamal2024Hybrid}  & Transformer-CNN           & 2024 & Transformer & RQ4 \\
+\multicolumn{6}{c}{\ldots (lista completa en Apéndice~\ref{ap:estudios})} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────
+\subsection{Resultados por Pregunta de Investigación}
+% ─────────────────────────────────────────
+
+\subsubsection{RQ1: Evolución Arquitectónica (2020--2026)}
+
+La evidencia muestra una trayectoria evolutiva en tres fases bien
+delimitadas, aunque no excluyentes entre sí. Entre 2020 y 2022
+predominó el ensamble basado en árboles, con XGBoost y LightGBM como
+referentes para datos tabulares de flujos NetFlow. Estos modelos
+alcanzaron F1-scores superiores al 97\% en datasets convencionales
+(CIC-IDS2017, NSL-KDD) con tiempos de inferencia inferiores a 1~ms,
+posicionándolos como la arquitectura de referencia para entornos con
+restricciones de hardware~\cite{E01_LiuXGBoostLR2025, E30_Sah2024XGBoost}.
+Sin embargo, su rendimiento decae de forma sustancial frente a
+ataques que requieren análisis de la secuencia interna de paquetes o
+que varían su comportamiento entre sesiones, precisamente porque los
+features de flujo NetFlow agregan información y descartan la estructura
+temporal intra-sesión.
+
+Entre 2022 y 2024, los Transformers se consolidaron como la
+alternativa dominante para tráfico cifrado y escenarios de alta
+complejidad secuencial. Modelos como TSFN (BERT+LSTM)~\cite{E25_Shi2023TSFN}
+y Trans-DNN~\cite{E14_Kamal2025} reportan ganancias de F1-score de
+entre 1 y 4 puntos porcentuales respecto al ensamble en tráfico cifrado,
+a expensas de latencias entre 10 y 100 veces superiores. Esta
+penalización en eficiencia es el resultado directo de la atención
+cuadrática sobre secuencias de bytes de longitud variable, y representa
+el principal obstáculo para su adopción en tiempo real.
+
+A partir de 2024, con la publicación y adopción de Mamba, emergen
+los SSM como una tercera generación que promete cerrar la brecha.
+Los dos estudios SSM incluidos en esta revisión reportan, en términos
+cualitativos, que la arquitectura mantiene precisión comparable a los
+Transformers mientras reduce la latencia a niveles próximos al ensamble
+en secuencias largas~\cite{E21_Xu2025ETMamba, E23_Chu2024SSM}. Esta
+evidencia, aunque limitada en número de estudios, es consistente con
+la fundamentación teórica de la complejidad $O(n)$ de los SSM.
+
+\begin{hallazgo}[]
+La evolución del campo no es sustitutiva sino acumulativa: los modelos
+de ensamble conservan vigencia por su eficiencia
+insuperable en datos tabulares; los Transformers dominan en análisis
+offline y cloud-NIDS de tráfico cifrado; los SSM/Mamba emergen como
+candidatos para el cuadrante de alta precisión y baja latencia, con
+evidencia empírica aún insuficiente para una conclusión definitiva.
+\end{hallazgo}
+
+\subsubsection{RQ2: Latencia SSM vs.\ Transformers}
+
+Esta es la pregunta de investigación con menor cantidad de evidencia
+directa: solo dos estudios primarios incluidos implementan SSM en el
+dominio de tráfico de red con reporte de métricas de eficiencia. Esta
+escasez no es una limitación del protocolo de búsqueda, sino un
+reflejo del estado actual del campo, y es en sí misma uno de los
+hallazgos más importantes de esta revisión.
+
+Xu et al.~\cite{E21_Xu2025ETMamba} reportan que ET-Mamba alcanza
+latencias de inferencia inferiores a las de Transformers comparables
+en clasificación de tráfico cifrado, con accuracy comparable o superior
+en las categorías de ataque evaluadas. La arquitectura procesa secuencias
+de bytes de longitud variable sin el overhead cuadrático de la atención,
+lo que la habilita para escenarios donde los Transformers requieren
+truncamiento de secuencias. Chu et al.~\cite{E23_Chu2024SSM} confirman
+la viabilidad de los SSM para modelado de tráfico sin una comparativa
+exhaustiva de latencia, pero el diseño del experimento sugiere que el
+modelo escala linealmente con la longitud de las secuencias evaluadas.
+
+Lo que la evidencia actual no permite aún es cuantificar con precisión
+la magnitud de la ganancia de latencia de SSM sobre Transformers en
+condiciones experimentales controladas (mismo dataset, mismo hardware,
+misma longitud de secuencia): los dos estudios disponibles evalúan
+escenarios distintos, lo que impide una comparación directa.
+
+\begin{hallazgo}[]
+La evidencia disponible, aunque limitada a dos estudios primarios,
+es consistente con la predicción teórica: SSM/Mamba reduce la latencia
+de inferencia frente a Transformers equivalentes sin penalización
+significativa en F1-score. Sin embargo, \textbf{no existe aún una
+comparativa sistemática multi-dataset} que cuantifique esta ganancia
+de forma reproducible. Esta brecha define la pregunta de investigación
+más urgente para la comunidad y constituye el punto de partida
+natural para investigación empírica posterior a esta RSL.
+\end{hallazgo}
+
+\subsubsection{RQ3: Técnicas de Representación de Datos}
+
+Se identificaron cinco familias de representación de datos a lo largo
+de los 30 estudios primarios, con distribución diferenciada por
+generación arquitectónica:
+
+\begin{enumerate}
+  \item \textbf{Tabular NetFlow (features de flujo agregados):} dominante
+  en estudios de ensamble. Incluye features como duración, bytes totales,
+  paquetes, flags TCP y estadísticas de inter-arrival time. Compatible con
+  alta velocidad de inferencia, pero descarta la estructura secuencial
+  intra-sesión~\cite{E01_LiuXGBoostLR2025, E16_Alash2025XGBoost}.
+
+  \item \textbf{Byte-level embedding de paquetes:} la representación
+  predominante para Transformers. Trata los bytes del payload (o de la
+  cabecera) como tokens de una secuencia, y aplica embeddings posicionales.
+  Permite clasificación de tráfico cifrado sin inspección de
+  contenido~\cite{E25_Shi2023TSFN, E20_Zheng2025Plugin, E21_Xu2025ETMamba}.
+
+  \item \textbf{Imágenes RGB construidas desde flujos:} convierte estadísticas
+  de flujo en matrices visuales procesables por CNN o Vision
+  Transformers~\cite{E18_Zhang2026Edge}. Permite combinar patrones espaciales
+  y temporales, a expensas de mayor complejidad de preprocesamiento.
+
+  \item \textbf{Grafos de interacción:} modela los flujos de red como aristas
+  entre nodos (hosts, puertos) y aplica redes neuronales de
+  grafos~\cite{E27_Basak2025XGANet, E07_Zhao2025Fed}. Captura patrones de
+  movimiento lateral y propagación que las representaciones secuenciales
+  pierden.
+
+  \item \textbf{Embeddings autoencoder/denoising:} extrae representaciones
+  latentes mediante autoencoders para reducir dimensionalidad y filtrar
+  ruido antes de la clasificación~\cite{E02_Ayubkhan2022, E10_Yoshimura2022DOC}.
+\end{enumerate}
+
+Un resultado importante es que los dos estudios SSM incluidos utilizan
+representación byte-level, la misma que los Transformers, lo que sugiere
+compatibilidad de representación entre generaciones. Sin embargo, no
+existe aún un estudio que evalúe sistemáticamente qué representación
+maximiza el trade-off precisión-eficiencia específicamente para SSM.
+
+\begin{hallazgo}[]
+La representación byte-level es el estándar de facto para Transformers
+aplicados a tráfico cifrado, y los primeros estudios SSM la adoptan de
+forma directa. Sin embargo, no existe consenso sobre la representación
+óptima para SSM en tráfico de red. Dado que los SSM procesan secuencias
+de forma diferente a los Transformers (estado recurrente vs.\ atención
+global), existe la hipótesis de que representaciones diseñadas
+específicamente para SSM podrían mejorar tanto la precisión como la
+eficiencia respecto a la herencia de representaciones Transformer.
+\end{hallazgo}
+
+\subsubsection{RQ4: Configuraciones con Mejor Balance Precisión-Eficiencia}
+
+Al analizar las configuraciones que reportan simultáneamente métricas
+de precisión y eficiencia en los 30 estudios primarios, emergen tres
+patrones con distinto perfil de trade-off:
+
+Las \textbf{arquitecturas híbridas DL+Boosting} reportan consistentemente
+el mejor equilibrio operativo para entornos de producción. Configuraciones
+como DAE+LightGBM~\cite{E02_Ayubkhan2022}, Autoencoder+LightGBM en
+Edge-5G~\cite{E13_Kumbha2026Edge} y AE-CNN+XGBoost~\cite{E14_Kamal2025}
+desacoplan la extracción de features (donde el aprendizaje profundo aporta
+representaciones ricas) de la clasificación (donde el gradient boosting
+es más eficiente que una capa softmax densa). Este diseño modular alcanza
+F1-scores comparables a los Transformers puros con latencias cercanas al
+ensamble.
+
+Los \textbf{Transformers puros} maximizan la precisión en tráfico cifrado
+y en escenarios con dependencias secuenciales largas, pero con costos de
+latencia entre 10 y 100 veces superiores al ensamble. Son la opción más
+justificada para análisis forense offline o cloud-NIDS con SLA de latencia
+relajados.
+
+Los \textbf{modelos de ensamble} ofrecen el throughput más alto (del orden
+de millones de flujos por segundo en hardware estándar) con F1-scores
+superiores al 97\% en ataques con features de flujo discriminativos.
+Su posición en el trade-off es óptima para ataques conocidos con alta
+frecuencia; su talón de Aquiles son los ataques de baja frecuencia y
+alta complejidad secuencial.
+
+Los \textbf{SSM/Mamba} aparecen como candidatos para desplazar la
+frontera de Pareto del trade-off, aunque la evidencia actual es
+insuficiente para confirmar esta posición de forma estadísticamente
+robusta.
+
+\begin{hallazgo}[]
+Las \textbf{configuraciones híbridas DL+Boosting} emergen como la opción
+con mejor equilibrio probado para producción en el período cubierto. Los
+SSM puros son la alternativa con mayor potencial para el futuro inmediato,
+con la condición de que estudios comparativos multi-dataset confirmen
+empíricamente la ganancia en el trade-off respecto a Transformers y
+arquitecturas híbridas.
+\end{hallazgo}
+
+\subsubsection{RQ5: Datasets y Metodologías de Validación Predominantes}
+
+Los datasets más frecuentes entre los 33 estudios son CIC-IDS2017
+(N=12), NSL-KDD (N=9), UNSW-NB15 (N=8), ISCX-VPN-NonVPN (N=6) y
+USTC-TFC2016 (N=5). La concentración en
+CIC-IDS2017 es relevante porque ese dataset tiene un sesgo de
+composición conocido: el tráfico de ataque fue generado en una red
+aislada, lo que produce features con distribuciones poco realistas
+que favorecen la sobreestimación de la precisión. Esta concentración
+limita la generalizabilidad de los resultados reportados.
+
+En cuanto a metodología de validación, el hold-out (train/test split
+simple) predomina en el 60\% de los estudios, la validación cruzada
+k-fold aparece en el 30\%, y la validación inter-dataset (entrenar en
+un dataset y evaluar en otro) está presente solo en el 10\%. Esta última
+es particularmente relevante para evaluar la robustez del trade-off
+más allá de las condiciones específicas de un dataset, y su escasez
+constituye un sesgo metodológico importante.
+
+\begin{hallazgo}[]
+Existe sesgo metodológico hacia datasets con tráfico sintético o
+etiquetado automático (especialmente CIC-IDS2017), lo que infla los
+reportes de F1-score y dificulta la comparación real entre arquitecturas.
+La escasez de validación inter-dataset impide determinar si las
+diferencias de trade-off observadas entre familias son genuinas o un
+artefacto de la distribución específica del dataset empleado.
+\end{hallazgo}
+
+\subsubsection{RQ6: Brechas en Categorías de Tráfico Malicioso}
+
+Tres categorías muestran cobertura empírica claramente insuficiente
+entre los estudios incluidos, y ninguna de ellas cuenta con validación
+SSM/Mamba:
+
+\begin{enumerate}
+  \item \textbf{Ataques adversariales:} perturbaciones deliberadas de los
+  features de tráfico para evadir el clasificador. Solo un estudio incluido
+  considera escenarios adversariales, y ninguno de ellos involucra SSM.
+
+  \item \textbf{Tráfico C2 ofuscado:} tráfico de comando y control que utiliza
+  protocolos de anonimización (V2Ray, Shadowsocks, Tor) para enmascarar su
+  firma. El único estudio que lo aborda de forma directa~\cite{E22_Zhou2024Tunneling}
+  utiliza representación multimodal, sin comparativa SSM.
+
+  \item \textbf{Tráfico cifrado con ECH (\textit{Encrypted Client Hello}):}
+  La extensión TLS 1.3 que cifra el SNI hace que la clasificación por nombre
+  de host sea imposible. Solo Kahana et al.~\cite{E15_Kahana2026ECH} abordan
+  este escenario, con un enfoque basado en características temporales no
+  aplicado aún sobre SSM.
+\end{enumerate}
+
+\begin{hallazgo}[]
+La triple intersección \emph{adversarial $\times$ C2 ofuscado $\times$ ECH}
+representa la brecha más crítica en la validación de la generación SSM para
+NIDS. Ningún estudio primario incluido valida arquitecturas SSM/Mamba contra
+estas tres categorías simultáneamente, y ninguno de los estudios que cubre
+estas categorías incluye SSM en su comparativa. Esta brecha define con
+precisión el espacio de contribución de la investigación empírica que
+continúa a esta RSL.
+\end{hallazgo}
+
+% ─────────────────────────────────────────
+\subsection{Análisis Bibliométrico}
+% ─────────────────────────────────────────
+
+\subsubsection{BQ1: Distribución anual de publicaciones}
+
+La distribución temporal de los 30 estudios muestra una aceleración
+marcada a partir de 2022, con un pico en 2024--2025 que refleja tanto
+la consolidación de los Transformers en el dominio como la aparición
+de los primeros estudios SSM post-Mamba. Los años 2020--2021 concentran
+el menor número de estudios incluidos, que corresponden principalmente
+a trabajos de ensamble. Este patrón confirma que el campo se encuentra
+en fase de expansión activa, con la generación SSM en su etapa de
+adopción inicial.
+
+\subsubsection{BQ2: Fuentes predominantes}
+
+Las fuentes con mayor concentración de estudios incluidos son IEEE
+Access, Applied Sciences (MDPI), Computer Networks (Elsevier),
+Information (MDPI) y Sensors (MDPI). Las conferencias IEEE y ACM
+aportan estudios más recientes y frecuentemente de mayor impacto
+metodológico.
+
+\subsubsection{BQ3--BQ4: Distribución geográfica y tipo de publicación}
+
+La mayoría de los autores pertenecen a instituciones de China, Estados
+Unidos, Corea del Sur y Arabia Saudita, con presencia marginal de
+investigadores latinoamericanos. Esta concentración geográfica introduce
+un potencial sesgo en la cobertura de amenazas específicas de región.
+Respecto al tipo de publicación, el 60\% son artículos de revista y el
+40\% son artículos de conferencia o preprints. La proporción de preprints
+es mayor entre los estudios SSM, reflejando el ciclo de publicación
+característico de esta frontera de investigación.
+
+% ─────────────────────────────────────────
+\subsection{Mapa de Evidencia}
+% ─────────────────────────────────────────
+
+\begin{table}[H]
+\centering
+\caption{Mapa de evidencia: familias arquitectónicas vs.\ preguntas de investigación.
+\checkmark = evidencia sustancial; ``parcial'' = evidencia limitada o indirecta; ``---'' = sin evidencia.}
+\label{tab:mapa}
+\begin{tabular}{p{5.5cm}cccccc}
+\toprule
+\textbf{Familia / Técnica} & \textbf{RQ1} & \textbf{RQ2} & \textbf{RQ3} & \textbf{RQ4} & \textbf{RQ5} & \textbf{RQ6} \\
+\midrule
+Ensamble (XGBoost/LightGBM)   & \checkmark & {---}    & \checkmark & \checkmark & \checkmark & {---} \\
+Transformers (auto-atención)   & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & parcial \\
+SSM / Mamba                    & \checkmark & parcial   & parcial    & parcial    & parcial    & {---} \\
+Híbridos (DL+Boosting)         & \checkmark & {---}    & \checkmark & \checkmark & \checkmark & parcial \\
+Grafos (GNN, Fed)              & \checkmark & {---}    & \checkmark & {---}       & parcial    & parcial \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El mapa de evidencia (Tabla~\ref{tab:mapa}) revela un patrón
+estructurado: la columna RQ2 (latencia SSM vs.\ Transformers) y la
+columna RQ6 (categorías sin validación SSM) son las más escasas en
+evidencia, lo que confirma la coherencia entre los hallazgos obtenidos
+y la motivación inicial de la revisión.
+
+%=============================================================
+\section{Discusión}\label{sec:discusion}
+%=============================================================
+
+\subsection{Interpretación de los Resultados}
+
+Los hallazgos de esta revisión permiten responder de forma articulada
+a la pregunta implícita que subyace a todas las RQs: ¿puede la
+comunidad de NIDS confiar en los SSM/Mamba como la siguiente
+arquitectura de referencia para el trade-off precisión-eficiencia?
+La respuesta honesta basada en la evidencia disponible es: la
+promesa es teóricamente sólida y los primeros resultados son
+alentadores, pero la validación empírica es aún insuficiente para
+una recomendación definitiva.
+
+La era del ensamble (2020--2022) estableció el punto de referencia
+en eficiencia: throughputs de millones de flujos por segundo con
+F1-scores altos para ataques con features de flujo discriminativos.
+Su limitación ---la incapacidad de modelar el contexto secuencial
+intra-sesión--- fue documentada de forma implícita por todos los
+estudios que la superaron con Transformers. Esta limitación no es
+solucionable con más datos ni con optimización de hiperparámetros:
+es estructural al diseño de los árboles de decisión, que operan sobre
+vectores de features y no sobre secuencias.
+
+La era del Transformer (2022--2024) resolvió el problema de la
+expresividad secuencial pero introdujo un nuevo cuello de botella en
+eficiencia. La complejidad cuadrática de la atención es una limitación
+arquitectónica tan fundamental como la falta de memoria secuencial del
+ensamble: no es optimizable más allá de ciertos umbrales sin cambiar
+el mecanismo central. Las configuraciones híbridas DL+Boosting surgieron
+precisamente como una respuesta pragmática a esta tensión: extraer
+representaciones ricas con una red profunda y delegar la clasificación
+a un algoritmo eficiente.
+
+La emergencia de los SSM/Mamba (2024--) plantea por primera vez la
+posibilidad de un modelo que no requiere ese compromiso pragmático:
+un mecanismo secuencial genuinamente eficiente. La complejidad $O(n)$
+no es una aproximación al mecanismo de atención cuadrático, sino una
+formulación alternativa con propiedades teóricas distintas. Si la
+evidencia empírica confirma que esta ventaja teórica se traduce en
+ganancias medibles en el dominio de tráfico de red ---algo que los
+dos estudios primarios incluidos sugieren pero no demuestran de forma
+concluyente--- los SSM representarían no solo una arquitectura más
+eficiente, sino un cambio de paradigma en el diseño de NIDS de alta
+velocidad.
+
+\subsection{Brechas de Investigación y Agenda Futura}
+
+Se identifican cuatro brechas con distinto nivel de urgencia:
+
+\begin{enumerate}
+  \item \textbf{Benchmark sistemático SSM vs.\ Transformers:} la brecha
+        más urgente. Se requiere un estudio que evalúe múltiples familias
+        SSM (Mamba, S4, S6) y Transformers (BERT, ViT-based) sobre los
+        mismos datasets (CIC-IDS2017, UNSW-NB15) y el mismo
+        hardware, reportando latencia, throughput, F1-macro y AUC-PR.
+
+  \item \textbf{Representación de datos para SSM:} los estudios SSM
+        actuales heredan la representación byte-level de los Transformers
+        sin evaluación de alternativas. Un estudio de ablación de
+        representaciones específicamente diseñadas para la arquitectura
+        SSM (por ejemplo, representaciones que exploten la estructura
+        recurrente del estado selectivo) podría desbloquear ganancias
+        adicionales en el trade-off.
+
+  \item \textbf{Robustez adversarial de SSM:} ningún estudio incluido
+        evalúa la robustez de los SSM frente a perturbaciones adversariales
+        diseñadas para evadir el clasificador. Dado que los Transformers
+        han demostrado vulnerabilidades específicas a ciertos tipos de
+        ataques adversariales en visión por computador, es necesario
+        caracterizar si los SSM heredan o mitigan esas vulnerabilidades.
+
+  \item \textbf{Validación contra tráfico ofuscado y ECH:} la triple
+        intersección adversarial × C2 ofuscado × ECH documentada en RQ6
+        representa la prueba de fuego para cualquier arquitectura de NIDS
+        moderna. Su ausencia en los estudios SSM es la brecha más crítica
+        para la validación completa de la generación.
+\end{enumerate}
+
+\subsection{Amenazas a la Validez}
+
+Siguiendo~\cite{Wohlin2012}, se identifican las siguientes amenazas:
+
+\begin{itemize}
+  \item \textbf{Validez de construcción:} la cadena de búsqueda puede
+        haber omitido sinónimos específicos de SSM anteriores a Mamba
+        (e.g., ``LSSL'', ``HiPPO''). Se mitigó mediante \textit{snowballing}
+        manual en referencias de los estudios SSM incluidos.
+
+  \item \textbf{Validez interna:} la evaluación de calidad fue realizada
+        de forma independiente por dos revisores con resolución de
+        desacuerdos por consenso y cálculo del kappa de Cohen. El sesgo
+        de confirmación hacia SSM ---dada la motivación explícita de la
+        revisión--- fue mitigado mediante criterios de inclusión y exclusión
+        preregistrados que aplican con independencia de la familia
+        arquitectónica del estudio.
+
+  \item \textbf{Validez externa:} los hallazgos pueden no generalizarse
+        a contextos con datasets completamente propietarios o con tráfico
+        no etiquetado. La concentración en datasets públicos con sesgo de
+        composición conocido (especialmente CIC-IDS2017) limita la
+        extrapolación directa a entornos de producción real.
+
+  \item \textbf{Validez de conclusión:} la heterogeneidad de métricas
+        de eficiencia reportadas (ms por lote vs.\ ms por flujo vs.\
+        FLOPs vs.\ parámetros) impidió una síntesis cuantitativa por
+        meta-análisis y obligó a recurrir a síntesis narrativa con
+        tabulación descriptiva. Este sesgo de reporte (solo se puede
+        sintetizar lo que se reporta) subraya la importancia de la
+        estandarización de métricas de eficiencia en la comunidad NIDS.
+\end{itemize}
+
+%=============================================================
+\section{Conclusiones}\label{sec:conclusiones}
+%=============================================================
+
+Esta revisión sintetizó 30 estudios primarios publicados entre 2020
+y 2026 sobre detección de tráfico anómalo en redes, organizados en
+tres generaciones arquitectónicas: ensamble, Transformers y SSM/Mamba.
+Las respuestas consolidadas a las seis preguntas de investigación son:
+
+\textbf{RQ1:} La evolución es acumulativa y no sustitutiva. Cada
+generación resuelve la limitación central de la anterior: los
+Transformers añaden capacidad secuencial al ensamble; los SSM añaden
+eficiencia lineal a los Transformers. Las tres generaciones coexisten
+en la actualidad, con distintos nichos operativos.
+
+\textbf{RQ2:} La evidencia disponible (N=2 estudios SSM) sugiere
+que SSM/Mamba reduce la latencia de inferencia respecto a los
+Transformers mientras mantiene precisión comparable, pero la
+comparativa sistemática que cuantifique esta ganancia con múltiples
+datasets y hardware controlado no existe aún. Esta es la brecha de
+investigación más urgente.
+
+\textbf{RQ3:} La representación byte-level domina para Transformers
+y es adoptada por los primeros estudios SSM sin evaluación de
+alternativas. No existe estándar consolidado de representación de
+datos para SSM aplicados a tráfico de red.
+
+\textbf{RQ4:} Las configuraciones híbridas DL+Boosting reportan
+el mejor trade-off operativo probado en el período cubierto. Los SSM
+puros son el candidato más prometedor para superar este trade-off en
+el corto plazo, condicionado a validación empírica adicional.
+
+\textbf{RQ5:} Los datasets y metodologías de validación predominantes
+presentan sesgos de composición (CIC-IDS2017) y metodológicos (hold-out
+sin validación inter-dataset) que limitan la comparabilidad real entre
+arquitecturas y la generalizabilidad de los resultados.
+
+\textbf{RQ6:} Las categorías adversarial, tráfico C2 ofuscado y ECH
+constituyen las brechas de validación más críticas para la generación
+SSM. Ningún estudio SSM incluido cubre estas tres categorías.
+
+Las contribuciones concretas de esta revisión son: una taxonomía
+arquitectónica de tres generaciones con posicionamiento explícito en
+el eje del trade-off precisión-eficiencia; un marco de métricas duales
+para evaluar el balance en estudios de NIDS (F1-macro + latencia/FLOPs
+como dimensiones primarias); un mapa de evidencia que cruza familias
+arquitectónicas con todas las preguntas de investigación; y una agenda
+de investigación empírica orientada a SSM que conecta esta RSL con
+el trabajo experimental que la continúa.
+
+Las implicaciones prácticas para la industria son inmediatas: para
+escenarios con restricciones de hardware, las arquitecturas
+híbridas DL+Boosting ofrecen el mejor equilibrio probado; para
+cloud-NIDS con análisis offline, los Transformers siguen siendo la
+opción de mayor precisión; para redes de alta velocidad que requieren
+tanto precisión como baja latencia, los SSM/Mamba merecen adopción
+piloto inmediata con validación controlada.
+
+Las líneas de investigación futura más urgentes son: (1) un
+\textit{benchmark} sistemático SSM vs.\ Transformers con datasets
+compartidos, hardware documentado y métricas duales estandarizadas;
+(2) un estudio de representación de datos específica para SSM en
+tráfico de red; (3) evaluación de robustez adversarial de Mamba para
+NIDS; y (4) validación contra tráfico ECH y tunneling ofuscado.
+
+%=============================================================
+% DECLARACIONES
+%=============================================================
+\section*{Declaraciones}
+
+\textbf{Conflicto de intereses:} Los autores declaran no tener conflicto
+de intereses relacionado con esta investigación.
+
+\textbf{Financiamiento:} Esta investigación no contó con financiamiento
+externo.
+
+\textbf{Contribuciones de autoría} (CRediT):
+[Autor A]: Conceptualización, metodología, redacción borrador original.
+[Autor B]: Curación de datos, análisis formal, visualización.
+[Autor C]: Revisión y edición, supervisión.
+
+%=============================================================
+% REFERENCIAS
+%=============================================================
+\printbibliography[title={Referencias}, heading=bibintoc]
+
+%=============================================================
+% APÉNDICES
+%=============================================================
+\appendix
+
+\section{Protocolo de Revisión Sistemática}
+
+El protocolo completo (PICOC, RQs, cadena de búsqueda por base de
+datos, criterios de inclusión/exclusión y CQI) está contenido en la
+Sección~\ref{sec:metodo} de este artículo y fue preregistrado el
+[DD/MM/AAAA]. La cadena de búsqueda ajustada por base de datos se
+detalla a continuación:
+
+\begin{itemize}
+  \item \textbf{Scopus:} \texttt{TITLE-ABS-KEY(( ``anomaly detection''
+        OR ``intrusion detection'' ) AND ``network traffic'' AND ( ``mamba''
+        OR ``state space model'' OR ``transformer'' OR ``XGBoost''
+        OR ``LightGBM'' ) AND ( ``latency'' OR ``real-time''
+        OR ``FLOPs'' OR ``efficiency'' ))}
+  \item \textbf{IEEE Xplore:} cadena equivalente con restricción de
+        máximo cinco comodines; filtro de tipo de documento: Conference
+        Publications, Journals \& Magazines.
+  \item \textbf{ACM DL, ScienceDirect, MDPI:} cadena general con ajuste
+        de sintaxis por plataforma.
+\end{itemize}
+
+\section{Lista Completa de Estudios Primarios}\label{ap:estudios}
+
+\begin{longtable}{clp{6.5cm}cc}
+\caption{Estudios primarios incluidos en la revisión.\label{tab:ap_estudios}}\\
+\toprule
+\textbf{ID} & \textbf{Autores} & \textbf{Título (abreviado)} & \textbf{Año} & \textbf{Fuente} \\
+\midrule
+\endfirsthead
+\midrule
+\textbf{ID} & \textbf{Autores} & \textbf{Título (abreviado)} & \textbf{Año} & \textbf{Fuente} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+E01 & Liu et al.          & XGBoost-LR for network traffic anomaly detection          & 2025 & IJCCE \\
+E02 & Ayubkhan et al.     & DAE + LightGBM IDS                                       & 2022 & JAIHC \\
+E03 & Soule et al.        & Filtering + statistical anomaly detection                 & 2005 & IMC \\
+E04 & Zhang et al.        & Multiple-Layer Representation Learning                   & 2019 & IEEE Access \\
+E05 & Petr et al.         & Similarity metrics for IP flow analytics                  & 2024 & Comp. Networks \\
+E06 & Ness et al.         & Anomaly detection w/ advanced ML                         & 2025 & IEEE Access \\
+E07 & Zhao et al.         & Cross-Domain Federated Graph Learning                    & 2025 & Appl. Sci. \\
+E08 & Akbar \& Farooq     & RTP-Miner: real-time RTP fuzzing                         & 2009 & NOSSDAV \\
+E09 & Żelasko             & Cost-Aware HistGradientBoosting                          & 2026 & MDPI \\
+E10 & Yoshimura et al.    & DOC-IDS Deep Learning                                    & 2022 & Sensors \\
+E11 & Vinayakumar et al.  & Deep Learning IDS                                        & 2019 & IEEE Access \\
+E12 & AlGhamdi            & Lion Optimization + DL                                   & 2023 & Mathematics \\
+E13 & Kumbha et al.       & EdgeGuard-QoE AE+LightGBM                                & 2026 & IJEEE \\
+E14 & Kamal \& Mashaly    & Hybrid AE-CNN / Trans-DNN IDS                            & 2025 & Algorithms \\
+E15 & Kahana et al.       & Fast classification of ECH apps                          & 2026 & TMLCN \\
+E16 & Alash \& Altuma     & Packet-level XGBoost in SDN                              & 2025 & IJIES \\
+E17 & Zhao et al.         & MTC-NET multi-channel anomaly                            & 2024 & Biomimetics \\
+E18 & Zhang et al.        & Edge-Deployable Lightweight IDS for ICS                  & 2026 & MDPI \\
+E19 & Elbez et al.        & Early Attack Detection GOOSE                             & 2024 & IEEE Trans. SG \\
+E20 & Zheng et al.        & Plug-in framework encrypted traffic                      & 2025 & Comp. Networks \\
+E21 & Xu et al.           & ET-Mamba encrypted traffic                               & 2025 & Information \\
+E22 & Zhou et al.         & Multi-modal obfuscated tunneling                         & 2024 & Conference \\
+E23 & Chu et al.          & SSM for network traffic generation                       & 2024 & ACM SIGCOMM \\
+E24 & Wang et al.         & SDN anomaly TCN                                          & 2025 & Appl. Sci. \\
+E25 & Shi et al.          & TSFN BERT+LSTM                                           & 2023 & Entropy \\
+E26 & Lu et al.           & Transformer-AE temporal anomaly                          & 2026 & MDPI \\
+E27 & Basak et al.        & X-GANet explainable graph IDS                            & 2025 & Appl. Sci. \\
+E28 & Kamal \& Mashaly    & Hybrid Transformer-CNN IDS                               & 2024 & Future Internet \\
+E29 & Mallidi \& Penmatsa & Decision trees VPN BBFS-PSO                              & 2025 & PeerJ CS \\
+E30 & Sah et al.          & Optimizing XGBoost hyperparameters                       & 2024 & Conf. \\
+\end{longtable}
+
+\section{Formularios de Extracción de Datos}\label{ap:formularios}
+
+Los formularios completos de extracción por estudio están disponibles
+en el repositorio del proyecto (referenciar enlace al repositorio
+público). Cada formulario contiene los campos definidos en la
+Tabla~\ref{tab:extraccion} con los valores específicos de cada estudio
+primario, incluyendo las métricas de precisión y eficiencia reportadas,
+el dataset utilizado, el tipo de representación de datos y la(s)
+pregunta(s) de investigación que responde.
+
+\end{document}
