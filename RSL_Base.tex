@@ -329,21 +329,17 @@ y su evolución se encuentra significativamente impulsada por los avances en
 las técnicas de aprendizaje automático~\cite{E11_Vinayakumar2019, E10_Yoshimura2022DOC}.
 
 % Párrafo 2 — Tensión central: el trade-off precisión-eficiencia
-Sin embargo, el progreso en precisión de detección ha estado
-históricamente en tensión con la eficiencia computacional. Esta tensión
+A lo largo de la historia, el progreso en precisión de detección ha estado
+ligado a tensión con la eficiencia computacional. Esta tensión
 no es trivial: un modelo que alcanza un F1-score superior al 99\% pero
-requiere cientos de milisegundos por flujo no puede operar en una red
-de alta velocidad sin producir cuellos de botella; a la inversa, un
-modelo que clasifica a velocidades de línea con alta tasa de falsos
-positivos desborda los canales de respuesta de los equipos de seguridad.
-La elección de la arquitectura correcta para un contexto operativo dado
-es, en esencia, una decisión sobre este compromiso entre precisión y
-eficiencia, y la literatura aún carece de una síntesis sistemática que
-lo cuantifique a través de generaciones tecnológicas.
+genera una latencia inaceptable no puede operar en una red
+de alta velocidad sin producir cuellos de botella~\cite{E31_Azhar2024IDRandomForest}; 
+por otra parte, un modelo que clasifica a velocidades de línea con alta tasa de falsos
+positivos complican el tiempo de respuesta de los equipos de seguridad~\cite{Wang2024NetMamba}.
 
 % Párrafo 3 — Trayectoria evolutiva de tres generaciones
 En los últimos cinco años, las arquitecturas para detección de tráfico
-anómalo han seguido una trayectoria evolutiva reconocible en tres fases.
+anómalo han seguido una trayectoria evolutiva la cual describiremos en tres fases.
 Entre 2020 y 2022, los modelos de ensamble basados en \textit{gradient
 boosting} (XGBoost~\cite{Chen2016XGBoost}, LightGBM) consolidaron el
 estado del arte para datos tabulares de flujos NetFlow: son rápidos,
